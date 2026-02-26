@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') %>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Blogs</title>
+</head>
+
+<body>
+    <%- include("./partials/navbar") %>
+        <form action="/blog" method="post" enctype="multipart/form-data">
+            <div class="container">
+                <div class="mb-3">
+                    <label for="exampleFormControlInput1" class="form-label">Title</label>
+                    <input type="text" class="form-control" id="exampleFormControlInput1" name="title"
+                        placeholder="exampleBlog">
+                </div>
+                <div class="mb-3">
+                    <label for="exampleFormControlTextarea1" class="form-label">Body of Blog</label>
+                    <textarea class="form-control" id="exampleFormControlTextarea1" name="body" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="formFile" class="form-label">Upload Blog Image</label>
+                    <input class="form-control" type="file" name="coverImgURL" id="formFile">
+                </div>
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary mb-3">Submit Blog</button>
+                </div>
+
+            </div>
+        </form>
+        <%- include('./partials/script') %>
+</body>
+
+</html>

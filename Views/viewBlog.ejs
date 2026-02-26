@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head') %>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>HomePage</title>
+</head>
+
+<body>
+    <%- include("./partials/navbar") %>
+
+        <div class="container mt-3">
+            <img src="<%= viewBlog.coverImgURL %>" class="card-img-top mb-3" alt="..." width="500px" height="400px">
+            <h5 class="card-title">
+                <%= viewBlog.title %>
+            </h5>
+            <p class="card-body">
+                <%= viewBlog.body %>
+            </p>
+        </div>
+        <div class="container mt-4 mb-3">
+            <img src="<%= viewBlog.createdBy.profileImage %>"  alt="" width="50px" srcset="">
+            <%= viewBlog.createdBy.fullName %>
+        </div>
+        <div class="container mt-4">
+            <h1>Comments (<%= blogComments.length %>) </h1>
+            <% if (!locals.user) { %>
+             <p>you are not signedin for do comments!!</p>
+            <% } %>
+            <% if (locals.user) { %>
+                <form action="/blog/comment/<%= viewBlog._id %>" method="post">
+                    <div class="mb-3">
+                        <input type="text" name="content" placeholder="Enter your Comment" id="" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+                <% } %>
+        </div>
+        <div class="container mt-4">
+            <% blogComments.forEach(blogComment => { %>
+            <div class="mb-3">
+                 <img src="<%= blogComment.createdBy.profileImage %>"  alt="" width="50px" srcset=""> <%= blogComment.content %>
+            </div>
+            <% }) %>
+
+            
+        </div>
+        <%- include('./partials/script') %>
+</body>
+
+</html>
